@@ -21,16 +21,16 @@ const SECTIONS = [
 const SEATS_PER_ROW = 12;
 
 const MOVIES = [
-  { name: 'The Last Orbit', genre: 'Sci-Fi', language: 'English', durationMinutes: 142,
+  { name: 'The Last Orbit', rating: 8.4, genre: 'Sci-Fi', language: 'English', durationMinutes: 142,
     description: 'A stranded crew races to return home before their station falls apart.',
     venue: 'Galaxy Cinemas, Screen 1', eventDate: '2027-01-15T18:30:00+05:30' },
-  { name: 'Monsoon Melodies', genre: 'Musical Drama', language: 'Hindi', durationMinutes: 155,
+  { name: 'Monsoon Melodies', rating: 7.6, genre: 'Musical Drama', language: 'Hindi', durationMinutes: 155,
     description: 'Two rival street musicians find harmony during one rainy season in Mumbai.',
     venue: 'Galaxy Cinemas, Screen 2', eventDate: '2027-01-15T20:00:00+05:30' },
-  { name: 'Shadow Protocol', genre: 'Action Thriller', language: 'English', durationMinutes: 128,
+  { name: 'Shadow Protocol', rating: 7.9, genre: 'Action Thriller', language: 'English', durationMinutes: 128,
     description: 'A retired agent is pulled back for one final, impossible extraction.',
     venue: 'Galaxy Cinemas, Screen 3', eventDate: '2027-01-16T21:15:00+05:30' },
-  { name: 'Little Lanterns', genre: 'Animation', language: 'Tamil', durationMinutes: 98,
+  { name: 'Little Lanterns', rating: 8.1, genre: 'Animation', language: 'Tamil', durationMinutes: 98,
     description: 'A family adventure about a village that lights the way for lost travellers.',
     venue: 'Galaxy Cinemas, Screen 1', eventDate: '2027-01-17T11:00:00+05:30' },
 ];

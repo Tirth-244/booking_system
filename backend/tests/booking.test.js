@@ -279,6 +279,22 @@ describe('Payment', () => {
   });
 });
 
+describe('My tickets', () => {
+  it('TC28 lists only my bookings with movie info and payment reference', async () => {
+    const me = await newSession();
+    const other = await newSession();
+    const b = (await hold(me, [id('A1')]).expect(201)).body.data;
+    await pay(me, b.id).expect(200);
+    await hold(other, [id('A2')]).expect(201);
+    const res = await request(app).get('/api/bookings').set('Authorization', 'Bearer ' + me).expect(200);
+    assert.equal(res.body.data.length, 1);
+    assert.equal(res.body.data[0].status, 'CONFIRMED');
+    assert.equal(res.body.data[0].movie.id, movieId);
+    assert.match(res.body.data[0].payment.transactionReference, /^SIM-/);
+    await request(app).get('/api/bookings').expect(401);
+  });
+});
+
 describe('Release and expiration', () => {
   it('TC21 release frees seats; cannot release twice or pay afterwards', async () => {
     const t = await newSession();

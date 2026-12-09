@@ -101,6 +101,29 @@ async function getBooking(bookingId, userId) {
   return toBookingDTO(booking, payment);
 }
 
+/**
+ * "My Tickets": the logged-in customer's bookings, newest first, with movie
+ * details and (for confirmed ones) the payment reference.
+ */
+async function listMyBookings(userId) {
+  const bookings = await Booking.find({ userId }).sort({ createdAt: -1 }).limit(50).lean();
+  const movieIds = [...new Set(bookings.map((b) => String(b.movieId)))];
+  const [movies, payments] = await Promise.all([
+    Movie.find({ _id: { $in: movieIds } }).select('name venue eventDate genre language').lean(),
+    Payment.find({ bookingId: { $in: bookings.map((b) => b._id) }, status: 'SUCCEEDED' }).lean(),
+  ]);
+  const movieById = new Map(movies.map((m) => [String(m._id), m]));
+  const paymentByBooking = new Map(payments.map((p) => [String(p.bookingId), p]));
+  const now = new Date();
+  return bookings.map((b) => {
+    const m = movieById.get(String(b.movieId));
+    return {
+      ...toBookingDTO(b, paymentByBooking.get(String(b._id)) || null, now),
+      movie: m ? { id: String(m._id), name: m.name, venue: m.venue, eventDate: m.eventDate, genre: m.genre, language: m.language } : null,
+    };
+  });
+}
+
 // ---------- commands ----------
 
 /**
@@ -238,6 +261,7 @@ module.exports = {
   getMovie,
   getSeats,
   getBooking,
+  listMyBookings,
   holdSeats,
   releaseHold,
   expireStaleHolds,

@@ -3,7 +3,7 @@
 Customers log in, pick a movie, hold seats for 5 minutes, and pay (simulated).
 **A seat can never be sold twice, and nobody pays for a seat they don't get.**
 
-**Flow:** Login → Dashboard (4 movies) → Seat map → Hold seats → Checkout (countdown) → Pay → Confirmation
+**Flow:** Login → Dashboard (4 movies) → Seat map → Hold seats → Checkout (countdown) → Pay → Confirmation → **My Tickets** (navbar)
 
 ---
 
@@ -117,6 +117,7 @@ The hold runs inside a **MongoDB transaction**. If you ask for 3 seats and only 
 | GET | `/api/movies` | List movies |
 | GET | `/api/movies/:movieId` | Movie details |
 | GET | `/api/movies/:movieId/seats` | Seat availability |
+| GET | `/api/bookings` 🔒 | My Tickets (my bookings + movie + payment ref) |
 | POST | `/api/bookings/hold` 🔒 | Hold seats `{ movieId, seatIds }` |
 | GET | `/api/bookings/:id` 🔒 | Booking + expiry time |
 | POST | `/api/bookings/:id/pay` 🔒 | Pay (header `Idempotency-Key`) |
@@ -158,12 +159,12 @@ Money is stored in **paise** (integers) to avoid decimal errors.
 
 ```bash
 cd backend
-npm test                       # 28 integration tests
+npm test                       # 29 integration tests
 npm run test:concurrency       # 100 users race for one seat
 ```
 
 **Latest results (MongoDB Atlas):**
-- `npm test`: **28 passed, 0 failed**
+- `npm test`: **29 passed, 0 failed**
 - Concurrency (earlier run, before login was added): 100 users on one seat → **1 success, 99 conflicts**. 20 duplicate payments → **1 payment**.
 
 **What's covered:** login and register, validation, holds, all-or-nothing rollback, ownership, payment success and failure, idempotency, expiry, stale cleanup, and payment racing with expiry.
@@ -185,7 +186,7 @@ backend/scripts/  seed.js, concurrencyTest.js
 backend/tests/    booking.test.js
 
 frontend/src/
-  pages/         Login, Dashboard, Booking (seat map), Checkout, Confirmation
+  pages/         Login, Dashboard, Booking (seat map), Checkout, Confirmation, MyTickets
   components/    SeatMap, CountdownTimer
   api/api.js     API calls + login token
 ```

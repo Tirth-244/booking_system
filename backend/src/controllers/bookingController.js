@@ -6,6 +6,12 @@ async function holdSeats(req, res) {
   res.status(201).json({ success: true, data: booking });
 }
 
+async function listMyBookings(req, res) {
+  const bookings = await bookingService.listMyBookings(req.userId);
+  res.set('Cache-Control', 'no-store');
+  res.json({ success: true, data: bookings });
+}
+
 async function getBooking(req, res) {
   const booking = await bookingService.getBooking(req.params.bookingId, req.userId);
   res.set('Cache-Control', 'no-store');
@@ -27,4 +33,4 @@ async function releaseHold(req, res) {
   res.json({ success: true, data: booking });
 }
 
-module.exports = { holdSeats, getBooking, payForBooking, releaseHold };
+module.exports = { listMyBookings, holdSeats, getBooking, payForBooking, releaseHold };

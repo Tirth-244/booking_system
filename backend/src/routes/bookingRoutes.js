@@ -7,6 +7,7 @@ const { objectIdParam, holdBody, payRequest, emptyBody } = require('../middlewar
 module.exports = function bookingRoutes(writeLimiter) {
   const router = express.Router();
 
+  router.get('/bookings', requireAuth, controller.listMyBookings);
   router.post('/bookings/hold', writeLimiter, requireAuth, holdBody, controller.holdSeats);
   router.get('/bookings/:bookingId', requireAuth, objectIdParam('bookingId'), controller.getBooking);
   router.post(

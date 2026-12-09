@@ -77,6 +77,7 @@ export const api = {
   getSeats: (movieId) => rawRequest(`/movies/${movieId}/seats`).then((j) => j.data),
   holdSeats: (movieId, seatIds) =>
     authed('/bookings/hold', { method: 'POST', body: { movieId, seatIds } }).then((j) => j.data),
+  getMyBookings: () => authed('/bookings').then((j) => j.data),
   getBooking: (id) => authed(`/bookings/${id}`).then((j) => j.data),
   pay: (id, idempotencyKey, simulateOutcome = 'SUCCESS') =>
     authed(`/bookings/${id}/pay`, {
@@ -96,3 +97,20 @@ export const activeBooking = {
 export function formatMoney(minorUnits, currency = 'INR') {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency }).format(minorUnits / 100);
 }
+
+// Deterministic gradient "poster" per movie (no copyrighted artwork needed).
+const POSTER_GRADIENTS = [
+  ['#3a0ca3', '#f72585'],
+  ['#0f766e', '#facc15'],
+  ['#111827', '#dc2626'],
+  ['#1d4ed8', '#22d3ee'],
+  ['#7c2d12', '#fb923c'],
+];
+export function posterStyle(movieId = '') {
+  const n = [...movieId].reduce((sum, c) => sum + c.charCodeAt(0), 0);
+  const [a, b] = POSTER_GRADIENTS[n % POSTER_GRADIENTS.length];
+  return { background: `linear-gradient(160deg, ${a}, ${b})` };
+}
+
+export const formatShowTime = (d) =>
+  new Date(d).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
